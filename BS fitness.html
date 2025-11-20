@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bereket Siferdu | The Iron Will</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Styles for Gym/Iron Theme */
+        body {
+            background-color: #0d0d0d;
+            font-family: 'Inter', sans-serif;
+            color: #e5e7eb;
+        }
+
+        /* Bold, Futuristic Font for Titles */
+        .title-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Neon Red/Orange Accent Glow */
+        .text-neon { color: #ff5722; }
+        .glow-neon { text-shadow: 0 0 10px rgba(255, 87, 34, 0.7), 0 0 20px rgba(255, 87, 34, 0.4); }
+        
+        /* Gradient Button */
+        .btn-gradient {
+            background: linear-gradient(90deg, #ff5722, #ff8c00);
+            box-shadow: 0 4px 15px rgba(255, 87, 34, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-gradient:hover {
+            box-shadow: 0 6px 20px rgba(255, 87, 34, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Image Frame for Hero */
+        .image-frame {
+            border: 4px solid #ff5722;
+            box-shadow: 0 0 30px rgba(255, 87, 34, 0.4), 0 0 10px rgba(0, 0, 0, 0.8) inset;
+            animation: pulse-border 4s infinite ease-in-out; /* Hero Pulse Animation */
+        }
+        
+        /* Timeline Line */
+        .timeline-line {
+            background: #27272a;
+            width: 2px;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .timeline-dot {
+            background: #ff5722;
+            box-shadow: 0 0 10px #ff5722;
+            transition: all 0.5s;
+        }
+
+        /* Gallery Image Hover Effect */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+        }
+        .gallery-item img {
+            transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+            opacity: 0.8;
+        }
+
+        /* --- KEYFRAMES --- */
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 30px rgba(255, 87, 34, 0.4), 0 0 10px rgba(0, 0, 0, 0.8) inset; }
+            50% { box-shadow: 0 0 50px rgba(255, 87, 34, 0.6), 0 0 15px rgba(0, 0, 0, 0.9) inset; }
+            100% { box-shadow: 0 0 30px rgba(255, 87, 34, 0.4), 0 0 10px rgba(0, 0, 0, 0.8) inset; }
+        }
+
+        @keyframes subtle-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        /* --- SCROLL REVEAL UTILITY --- */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .animate-on-scroll.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar (Subtle) */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #1f2937; }
+        ::-webkit-scrollbar-thumb { background: #ff5722; border-radius: 3px; }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- HEADER/HERO SECTION -->
+    <header class="min-h-screen flex items-center justify-center p-4 md:p-10 relative overflow-hidden">
+        
+        <!-- Background Grid Effect -->
+        <div class="absolute inset-0 bg-repeat bg-[size:50px_50px] opacity-5" style="background-image: linear-gradient(to right, #27272a 1px, transparent 1px), linear-gradient(to bottom, #27272a 1px, transparent 1px);"></div>
+        
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+
+            <!-- Custom Logo: BS Initials -->
+            <div class="logo-container mb-8 animate-on-scroll" style="transition-delay: 0s;">
+                <svg viewBox="0 0 160 40" class="w-48 h-auto title-font text-neon glow-neon mx-auto" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 0 5px rgba(255, 87, 34, 0.5));">
+                    <text x="0" y="32" font-size="40" font-weight="900" fill="#ff5722">B</text>
+                    <text x="40" y="32" font-size="40" font-weight="900" fill="#ffffff">S</text>
+                    <line x1="8" y1="36" x2="60" y2="36" stroke="#ff5722" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="75" y1="30" x2="160" y2="30" stroke="#ff5722" stroke-width="2"/>
+                    <text x="75" y="32" font-size="14" font-weight="400" fill="#ffffff" class="tracking-widest" style="font-family: 'Inter', sans-serif;">SIFERDU</text>
+                </svg>
+            </div>
+
+            <!-- Profile Image (1000018370.jpg used as main) -->
+            <div class="image-frame rounded-xl mx-auto mb-8 w-48 h-48 sm:w-64 sm:h-64 overflow-hidden animate-on-scroll" style="transition-delay: 0.2s;">
+                <img 
+                    src="1000018370.jpg" 
+                    alt="Bereket Siferdu - Gymmer Profile (Holding Bar)" 
+                    class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500"
+                    onerror="this.onerror=null;this.src='https://placehold.co/600x600/1f2937/ffffff?text=Bereket+Siferdu';"
+                >
+            </div>
+
+            <h1 class="text-5xl sm:text-7xl font-extrabold mb-4 title-font tracking-tight animate-on-scroll" style="transition-delay: 0.4s;">
+                <span class="text-neon glow-neon">BEREKET</span> SIFERDU
+            </h1>
+            <h2 class="text-xl sm:text-3xl text-gray-400 title-font mb-6 animate-on-scroll" style="transition-delay: 0.6s;">
+                THE <span class="text-white">IRON</span> WILL
+            </h2>
+            <p class="text-gray-400 max-w-lg mx-auto mb-8 text-lg italic animate-on-scroll" style="transition-delay: 0.8s;">
+                "The last three or four reps is what makes the muscle grow. This area of pain divides a champion from someone who is not a champion." - Arnold Schwarzenegger
+            </p>
+
+            <a href="#gallery" class="btn-gradient inline-block px- 1 -3 rounded-full text-white font-semibold uppercase text-sm tracking-wider animate-on-scroll" style="transition-delay: 1.0s; animation: subtle-float 3s infinite ease-in-out;">
+      
+            </a>
+        </div>
+    </header>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="py-20 px-4 md:px-10 bg-[#151515]">
+        <div class="max-w-6xl mx-auto">
+            <h3 class="text-3xl text-center title-font text-neon mb-12 glow-neon animate-on-scroll">
+                // PROFILE STATS
+            </h3>
+            
+            <!-- Grid adjusted to 2 columns for Age and Experience -->
+            <div class="grid md:grid-cols-2 gap-8 text-center max-w-2xl mx-auto">
+                <!-- Stat Card 1: Age -->
+                <div class="p-6 bg-gray-900 rounded-xl border-t-4 border-neon shadow-lg animate-on-scroll" style="transition-delay: 0.1s;">
+                    <i class="fas fa-birthday-cake text-3xl text-neon mb-3"></i>
+                    <p class="text-5xl font-bold title-font text-white">17</p>
+                    <p class="text-gray-400 mt-2 uppercase tracking-wider">Years Young</p>
+                </div>
+                <!-- Stat Card 2: Experience -->
+                <div class="p-6 bg-gray-900 rounded-xl border-t-4 border-neon shadow-lg animate-on-scroll" style="transition-delay: 0.3s;">
+                    <i class="fas fa-dumbbell text-3xl text-neon mb-3"></i>
+                    <p class="text-5xl font-bold title-font text-white">2+ Years</p>
+                    <p class="text-gray-400 mt-2 uppercase tracking-wider">Fitness Journey</p>
+                </div>
+            </div>
+
+            <div class="mt-16 max-w-4xl mx-auto bg-gray-800 p-8 rounded-xl border border-gray-700 animate-on-scroll">
+                <h4 class="text-2xl title-font text-neon mb-4">My Philosophy</h4>
+                <p class="text-gray-300 leading-relaxed">
+                    I believe that consistency is the most powerful muscle. I started my fitness journey two years ago, not just to look strong, but to *be* strong—mentally and physically. My goal is simple: continuous improvement. The weights don't move themselves, and dreams don't achieve themselves. It all comes down to effort and the refusal to quit.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="py-20 px-4 md:px-10">
+        <div class="max-w-6xl mx-auto">
+            <h3 class="text-3xl text-center title-font text-neon mb-16 glow-neon animate-on-scroll">
+                // MY IRON GALLERY
+            </h3>
+
+            <!-- Responsive Image Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-8">
+        </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- JOURNEY TIMELINE -->
+    <section id="journey" class="py-20 px-4 md:px-10 relative bg-[#151515]">
+        <div class="max-w-4xl mx-auto">
+            <h3 class="text-3xl text-center title-font text-neon mb-16 glow-neon animate-on-scroll">
+                // THE ROAD TO STRENGTH
+            </h3>
+
+            <div class="relative">
+                <!-- Central Timeline Line -->
+                <div class="timeline-line"></div>
+                
+                <!-- Timeline Item 1: The Start -->
+                <div class="mb-12 flex relative animate-on-scroll" style="transition-delay: 0.1s;">
+                    <div class="flex-shrink-0 w-1/2 pr-6 text-right">
+                        <span class="text-sm font-semibold text-gray-400">2 YEARS AGO (Age 15)</span>
+                        <h4 class="text-xl title-font text-neon mt-1">The First Lift</h4>
+                    </div>
+                    <div class="absolute timeline-dot w-4 h-4 rounded-full top-0 -translate-x-1/2 left-1/2"></div>
+                    <div class="flex-grow w-1/2 pl-6">
+                        <p class="text-gray-300">Took the first step into the gym. Initial focus on learning proper form and building foundational endurance. Commitment established.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2: Consistency -->
+                <div class="mb-12 flex relative animate-on-scroll" style="transition-delay: 0.3s;">
+                    <div class="flex-grow w-1/2 pr-6 text-right order-2">
+                        <p class="text-gray-300">Through consistent daily effort, the gym became a non-negotiable part of my routine. Learning the importance of nutrition and recovery alongside training.</p>
+                    </div>
+                    <div class="absolute timeline-dot w-4 h-4 rounded-full top-0 -translate-x-1/2 left-1/2"></div>
+                    <div class="flex-shrink-0 w-1/2 pl-6 order-1">
+                        <span class="text-sm font-semibold text-gray-400">YEAR 1 MILESTONE</span>
+                        <h4 class="text-xl title-font text-white mt-1">Consistency Over Intensity</h4>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3: Today -->
+                <div class="mb-12 flex relative animate-on-scroll" style="transition-delay: 0.5s;">
+                    <div class="flex-shrink-0 w-1/2 pr-6 text-right">
+                        <span class="text-sm font-semibold text-gray-400">TODAY (Age 17)</span>
+                        <h4 class="text-xl title-font text-neon mt-1">Full Focus & Drive</h4>
+                    </div>
+                    <div class="absolute timeline-dot w-4 h-4 rounded-full top-0 -translate-x-1/2 left-1/2"></div>
+                    <div class="flex-grow w-1/2 pl-6">
+                        <p class="text-gray-300">Targeted training focuses on progressive overload and maximizing physical potential. Driven by continuous self-improvement and the pursuit of true strength.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GOALS & CONTACT -->
+    <section class="py-20 px-4 md:px-10">
+        <div class="max-w-6xl mx-auto text-center">
+            <h3 class="text-3xl title-font text-white mb-10 animate-on-scroll">
+                MY <span class="text-neon">FUTURE</span> VISION
+            </h3>
+
+            <div class="max-w-3xl mx-auto p-8 border-2 border-dashed border-neon rounded-xl bg-gray-800/50 animate-on-scroll" style="transition-delay: 0.2s;">
+                <p class="text-2xl text-gray-200 italic">
+                    "My vision is to consistently push past yesterday's limits, both physically and mentally, building a life defined by discipline and strength."
+                </p>
+                <div class="mt-8 pt-4 border-t border-gray-700">
+                    <p class="text-lg text-neon title-font">#IronWill #Dedicated #FutureStrong</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-8 bg-black border-t border-gray-800 text-center">
+        <p class="text-sm text-gray-500 uppercase tracking-widest title-font mb-2">
+            Personal Website | Bereket Siferdu
+        </p>
+        <p class="text-xs text-gray-600">
+            &copy; 2024. Built with Discipline.
+        </p>
+    </footer>
+
+    <!-- JavaScript for Scroll Reveal Animation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            
+            // Intersection Observer Setup
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                    }
+                });
+            }, {
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            });
+
+            elements.forEach(el => observer.observe(el));
+        });
+    </script>
+
+</body>
+</html>
+
